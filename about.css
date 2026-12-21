@@ -48,7 +48,7 @@
 .future { grid-column: 1; }
 .letter .closing { font-weight: 600; }
 
-/* The loading screen's original koala on a static record label. */
+/* The label and grooves rotate together under a stationary control. */
 .anthem {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -60,9 +60,17 @@
   text-align: center;
   background: radial-gradient(ellipse at 50% 37%, #b5893b1f, transparent 69%);
 }
-.record {
+.turntable {
   width: min(238px, 84%);
+  position: relative;
   aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 15px 40px #0009;
+}
+.record {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -74,7 +82,7 @@
     conic-gradient(from 18deg, #0b0c10, #4e4e4e 11%, #232426 14%, #0c0d0e 20%, #16181a 25%, #0a0b10 44%, #525251 61%, #272729 64%, #101114 71%, #17181a 78%, #0b0c10),
     #101113;
   border: 1px solid #72644c;
-  box-shadow: 0 15px 40px #0009, inset 0 0 0 4px #0b0c0d, inset 0 0 0 5px #484335;
+  box-shadow: inset 0 0 0 4px #0b0c0d, inset 0 0 0 5px #484335;
 }
 .record::before {
   content: "";
@@ -86,6 +94,81 @@
   z-index: -1;
 }
 .record img { display: block; width: 26%; height: auto; }
+@keyframes vinyl-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: no-preference) {
+  .anthem.has-song .record { animation: vinyl-spin 4s linear infinite paused; }
+  .anthem.is-spinning .record { animation-play-state: running; }
+}
+.record-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  color: #171207;
+  touch-action: manipulation;
+}
+.record-badge {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f8dc92, var(--gold) 78%);
+  box-shadow: 0 0 0 4px #0c0b0a, 0 5px 22px #000c;
+}
+.record-toggle:hover .record-badge { filter: brightness(1.13); }
+.record-toggle:focus-visible, .song-timeline input:focus-visible {
+  outline: 3px solid #ffe5a7;
+  outline-offset: 5px;
+}
+.pause-icon, .is-active .play-icon { display: none; }
+.is-active .pause-icon { display: block; }
+.song-timeline:not([hidden]) {
+  width: min(100%, 282px);
+  margin: 14px auto 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: #d8d3c8;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.song-timeline input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--gold) var(--progress, 0%), #565451 var(--progress, 0%)) center / 100% 4px no-repeat;
+}
+.song-timeline input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #f5d587;
+  border-radius: 50%;
+}
+.song-timeline input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: #f5d587;
+  border-radius: 50%;
+}
+.song-status { font-size: 14px; color: #efca78; }
+.song-status:empty { display: none; }
+.anthem.has-song blockquote { margin-top: 12px; }
 .anthem blockquote {
   font: italic clamp(25px, 2.55vw, 35px)/1.21 Georgia, "Times New Roman", serif;
   letter-spacing: -.025em;
@@ -122,10 +205,15 @@
     border-block: 1px solid #80683977;
     text-align: left;
   }
-  .record { grid-row: 1 / 3; width: 100%; }
+  .turntable { grid-column: 1; grid-row: 1 / 3; width: 100%; }
+  .record-badge { width: 44px; height: 44px; right: -6%; bottom: -6%; box-shadow: 0 0 0 2px #0c0b0a; }
+  .record-badge svg { width: 21px; height: 21px; }
+  .song-timeline:not([hidden]) { grid-column: 1 / -1; grid-row: 3; width: 100%; margin-top: 10px; }
+  .song-status { grid-column: 1 / -1; grid-row: 4; text-align: center; }
+  .anthem.has-song blockquote { margin-top: 0; }
   .record::before { box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 3px #090a0c; }
-  .anthem blockquote { align-self: end; font-size: clamp(22px, 5.5vw, 30px); margin: 0; }
-  .anthem figcaption { align-self: start; font-size: 13px; line-height: 1.4; }
+  .anthem blockquote { grid-column: 2; grid-row: 1; align-self: end; font-size: clamp(22px, 5.5vw, 30px); margin: 0; }
+  .anthem figcaption { grid-column: 2; grid-row: 2; align-self: start; font-size: 13px; line-height: 1.4; }
   .future h2 { margin-top: 1.15em; }
 }
 @media (max-width: 620px) {

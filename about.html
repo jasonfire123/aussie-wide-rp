@@ -7,7 +7,8 @@
   <meta name="description" content="Jason Fire shares how he and Kevin started Aussie Wide RP in 2021, what players taught them and what he and Hannah are building for V5.">
   <title>About | Our story | Aussie Wide RP V5</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="about.css?v=2">
+  <script src="anthem.js" defer></script>
 </head>
 <body>
   <header>
@@ -48,10 +49,27 @@
           <p>We started on ESX, moved to QBCore and later built on Qbox. From V1 through to V4, you told us what you loved, what got in the way of a good scene and what you wanted back. You were never shy about that last one, and I’m glad you weren’t.</p>
         </div>
 
-        <figure class="anthem">
-          <div class="record">
-            <img src="assets/awrp-koala.webp" width="82" height="95" alt="Aussie Wide’s koala wearing blue sunnies">
+        <figure class="anthem" aria-label="Aussie Wide RP anthem">
+          <div class="turntable">
+            <div class="record">
+              <img src="assets/awrp-koala.webp" width="82" height="95" alt="Aussie Wide’s koala wearing blue sunnies">
+            </div>
+            <button class="record-toggle" type="button" aria-controls="anthem-track" aria-label="Play the Aussie Wide RP anthem" hidden>
+              <span class="record-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <path class="play-icon" d="M7 4.8a1.1 1.1 0 0 1 1.67-.94l11.25 7.2a1.12 1.12 0 0 1 0 1.88l-11.25 7.2A1.1 1.1 0 0 1 7 19.2z"/>
+                  <path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                </svg>
+              </span>
+            </button>
           </div>
+          <audio id="anthem-track" preload="metadata" aria-label="Aussie Wide RP anthem" hidden></audio>
+          <div class="song-timeline" hidden>
+            <span class="elapsed">0:00</span>
+            <input type="range" min="0" max="1" step="0.1" value="0" aria-label="Song position" aria-controls="anthem-track" disabled>
+            <span class="duration">–:––</span>
+          </div>
+          <div class="song-status" role="status"></div>
           <blockquote>“Welcome home<br>to Aussie Wide.”</blockquote>
           <figcaption>From an early AWRP anthem draft</figcaption>
         </figure>
