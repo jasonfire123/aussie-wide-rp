@@ -10,27 +10,31 @@
   const elapsed = timeline.querySelector('.elapsed');
   const duration = timeline.querySelector('.duration');
   const status = player.querySelector('.song-status');
+  const title = audio.getAttribute('aria-label') || 'the Aussie Wide RP anthem';
   const clock = seconds => Math.floor(seconds / 60) + ':' +
     String(Math.floor(seconds % 60)).padStart(2, '0');
 
   function updateTime() {
     const length = audio.duration;
     if (!Number.isFinite(length) || length <= 0) return;
-    const time = Math.min(length, audio.currentTime);
-    elapsed.textContent = clock(time);
-    duration.textContent = clock(length);
+    const time = audio.ended ? length : Math.min(length, audio.currentTime);
+    const total = clock(Math.round(length));
+    const position = audio.ended ? total : clock(time);
+    elapsed.textContent = position;
+    duration.textContent = total;
     slider.disabled = false;
     slider.max = String(length);
     slider.value = String(time);
     slider.style.setProperty('--progress', (time / length * 100) + '%');
-    slider.setAttribute('aria-valuetext', clock(time) + ' of ' + clock(length));
+    slider.setAttribute('aria-valuetext', position + ' of ' + total);
   }
 
   function sync(spinning = false) {
     const active = !audio.paused && !audio.ended && !audio.error;
     const action = active ? 'Pause' : audio.ended ? 'Replay' : 'Play';
-    const label = action + ' the Aussie Wide RP anthem';
+    const label = action + ' ' + title;
     player.classList.toggle('is-active', active);
+    player.classList.toggle('is-finished', audio.ended);
     player.classList.toggle('is-spinning', active && spinning && !audio.seeking);
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
@@ -78,6 +82,7 @@
     audio.addEventListener(event, updateTime);
   }
 
+  // Keep the native player available if scripting is disabled.
   audio.hidden = true;
   toggle.hidden = timeline.hidden = false;
   player.classList.add('has-song');
