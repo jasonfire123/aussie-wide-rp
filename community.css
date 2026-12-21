@@ -1,0 +1,57 @@
+/* Leave the illuminated river and Story Bridge visible beside the community cards. */
+.community {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, #080a0dd1, #080a0d99 42%, #080a0d22 73%, #080a0d12),
+    linear-gradient(#080a0d44, transparent 25%, transparent 82%, #080a0d99),
+    url("assets/brisbane-river.webp");
+  background-size: cover;
+  background-position: 70% 55%;
+  background-repeat: no-repeat;
+}
+.community h2 {
+  text-shadow: 0 2px 18px #000c;
+  margin: 18px 0 32px;
+}
+.community .grid {
+  max-width: min(880px, 64vw);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.community .card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(125deg, #191b20f2, #0e1016e6);
+  border-color: #ad904c66;
+  backdrop-filter: blur(8px);
+  padding: clamp(18px, 1.75vw, 25px);
+}
+.community .card h3 {margin: 0; line-height:1.35}
+.community .card p {color: #c5c6ca; margin: 12px 0 16px}
+.community .card a {margin-top:auto; align-self:flex-start}
+.community .card:hover,.community .card:focus-within {border-color:var(--gold)}
+.community .card a:hover {text-decoration:underline}
+@media (min-width: 1020px) and (max-width: 1200px) {
+  .community .grid {max-width: 70vw; gap:14px}
+}
+@media (max-width: 1019px) {
+  .community {
+    background-image:
+      linear-gradient(180deg,#080a0dcc,transparent 21%,transparent 58%,var(--bg) 99%),
+      url("assets/brisbane-river.webp");
+    background-size: 100% 490px,auto 490px;
+    background-position: top, 77% top;
+    padding-top: 32px;
+  }
+  .community .grid {max-width:none; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .community h2 {margin:12px 0 210px}
+}
+@media (max-width: 610px) {
+  .community {
+    background-size: 100% 365px,auto 365px;
+    background-position: top, 83% top;
+  }
+  .community .eyebrow {font-size:10px;letter-spacing:2px;text-shadow:0 1px 5px #000}
+  .community h2 {margin:10px 0 198px; font-size:clamp(23px,7vw,32px)}
+  .community .grid {grid-template-columns:1fr;gap:14px}
+  .community .card {min-height:0}
+}
