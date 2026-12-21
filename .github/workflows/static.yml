@@ -45,9 +45,15 @@ jobs:
         if: steps.rulebook.outputs.unchanged != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
+          # A retry must not pick up a previous attempt's upload.
+          name: github-pages-${{ github.run_attempt }}
           path: '.'
+      - name: Allow time for the new Pages upload to appear
+        if: steps.rulebook.outputs.unchanged != 'true'
+        run: sleep 5
       - name: Deploy to GitHub Pages
         if: steps.rulebook.outputs.unchanged != 'true'
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
